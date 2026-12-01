@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Down the Danube, August 2026</title>
+<style>
+@font-face{font-family:'Playfair Display';font-style:normal;font-display:swap;font-weight:400 900;src:url(fonts/playfair-display-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Playfair Display';font-style:normal;font-display:swap;font-weight:400 900;src:url(fonts/playfair-display-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Playfair Display';font-style:italic;font-display:swap;font-weight:400 900;src:url(fonts/playfair-display-latin-ext-wght-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Playfair Display';font-style:italic;font-display:swap;font-weight:400 900;src:url(fonts/playfair-display-latin-wght-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:italic;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext-wght-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:italic;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-wght-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#0d0d0d;overflow:hidden;font-family:Inter,Helvetica,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+#stage>section.on{opacity:1;visibility:visible;transition:opacity .6s ease,visibility 0s}
+ul{list-style:disc}
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:10px 16px;
+     background:linear-gradient(transparent,rgba(0,0,0,.65));color:#eee;font:14px Inter,sans-serif;opacity:0;transition:opacity .3s}
+body:hover #ui,#ui:focus-within,body.show #ui{opacity:1}
+#ui button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:6px;padding:7px 12px;font:inherit;cursor:pointer}
+#ui button:hover{background:rgba(255,255,255,.25)}
+#bar{flex:1;height:4px;background:rgba(255,255,255,.2);border-radius:2px;cursor:pointer}
+#fill{height:100%;background:#e8b86d;border-radius:2px;width:0;transition:width .3s}
+#count{min-width:70px;text-align:right;font-variant-numeric:tabular-nums}
+#help{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.75);color:#eee;font:18px/1.8 Inter,sans-serif}
+#help.on{display:flex} #help kbd{background:#333;border-radius:4px;padding:2px 8px;margin-right:8px}
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" data-transition="fade" style="background:#1c2430;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/001.jpg" alt="Sunset over the Danube at Komárom" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:0px;top:0px;width:1920px;height:400px;background:rgba(16,20,27,0.55)"></div>
+<p style="position:absolute;left:128px;top:96px;width:1600px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:28px;font-weight:600;letter-spacing:4px;color:#e2c47a">AUGUST 2026 · HUNGARY · SLOVAKIA · AUSTRIA · GERMANY</p>
+<h1 style="position:absolute;left:128px;top:146px;width:1600px;font-family:'Playfair Display', Georgia, serif;font-size:120px;font-weight:600;line-height:1.05;color:#f6f1e8">Down the Danube</h1>
+<p style="position:absolute;left:128px;top:300px;width:1600px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:36px;color:#e8e2d6">From Budapest to the Black Forest, by river and rail</p>
+
+</section>
+<section id="route" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">Eleven stops, two weeks</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:20px"><div style="display:flex;flex-direction:column;gap:6px;background:#ffffff;border:1px solid #e2dccf;border-radius:14px;padding:22px 26px"><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:2px;color:#8a6820">AUG 9</p><h3 style="font-family:'Playfair Display', Georgia, serif;font-size:40px;font-weight:600;line-height:1.1;color:#1c2430">Komárom</h3><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">All aboard</p></div><div style="display:flex;flex-direction:column;gap:6px;background:#ffffff;border:1px solid #e2dccf;border-radius:14px;padding:22px 26px"><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:2px;color:#8a6820">AUG 10</p><h3 style="font-family:'Playfair Display', Georgia, serif;font-size:40px;font-weight:600;line-height:1.1;color:#1c2430">Budapest</h3><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">Hills, markets, monuments</p></div><div style="display:flex;flex-direction:column;gap:6px;background:#ffffff;border:1px solid #e2dccf;border-radius:14px;padding:22px 26px"><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:2px;color:#8a6820">AUG 11</p><h3 style="font-family:'Playfair Display', Georgia, serif;font-size:40px;font-weight:600;line-height:1.1;color:#1c2430">Gabčíkovo</h3><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">Through the locks</p></div><div style="display:flex;flex-direction:column;gap:6px;background:#ffffff;border:1px solid #e2dccf;border-radius:14px;padding:22px 26px"><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:2px;color:#8a6820">AUG 11–12</p><h3 style="font-family:'Playfair Display', Georgia, serif;font-size:40px;font-weight:600;line-height:1.1;color:#1c2430">Bratislava</h3><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">Coronation city</p></div><div style="display:flex;flex-direction:column;gap:6px;background:#ffffff;border:1px solid #e2dccf;border-radius:14px;padding:22px 26px"><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:2px;color:#8a6820">AUG 12</p><h3 style="font-family:'Playfair Display', Georgia, serif;font-size:40px;font-weight:600;line-height:1.1;color:#1c2430">Vienna</h3><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">Imperial capital</p></div><div style="display:flex;flex-direction:column;gap:6px;background:#ffffff;border:1px solid #e2dccf;border-radius:14px;padding:22px 26px"><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:2px;color:#8a6820">AUG 13</p><h3 style="font-family:'Playfair Display', Georgia, serif;font-size:40px;font-weight:600;line-height:1.1;color:#1c2430">Göttweig &amp; Wachau</h3><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">Abbeys and vineyards</p></div><div style="display:flex;flex-direction:column;gap:6px;background:#ffffff;border:1px solid #e2dccf;border-radius:14px;padding:22px 26px"><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:2px;color:#8a6820">AUG 14</p><h3 style="font-family:'Playfair Display', Georgia, serif;font-size:40px;font-weight:600;line-height:1.1;color:#1c2430">Linz</h3><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">Plague column &amp; torte</p></div><div style="display:flex;flex-direction:column;gap:6px;background:#ffffff;border:1px solid #e2dccf;border-radius:14px;padding:22px 26px"><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:2px;color:#8a6820">AUG 15</p><h3 style="font-family:'Playfair Display', Georgia, serif;font-size:40px;font-weight:600;line-height:1.1;color:#1c2430">Passau</h3><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">City of three rivers</p></div><div style="display:flex;flex-direction:column;gap:6px;background:#ffffff;border:1px solid #e2dccf;border-radius:14px;padding:22px 26px"><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:2px;color:#8a6820">AUG 17 &amp; 19</p><h3 style="font-family:'Playfair Display', Georgia, serif;font-size:40px;font-weight:600;line-height:1.1;color:#1c2430">Munich</h3><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">Hofbräuhaus, twice</p></div><div style="display:flex;flex-direction:column;gap:6px;background:#ffffff;border:1px solid #e2dccf;border-radius:14px;padding:22px 26px"><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:2px;color:#8a6820">AUG 18</p><h3 style="font-family:'Playfair Display', Georgia, serif;font-size:40px;font-weight:600;line-height:1.1;color:#1c2430">Augsburg</h3><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">She said yes</p></div><div style="display:flex;flex-direction:column;gap:6px;background:#ffffff;border:1px solid #e2dccf;border-radius:14px;padding:22px 26px"><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:2px;color:#8a6820">AUG 20</p><h3 style="font-family:'Playfair Display', Georgia, serif;font-size:40px;font-weight:600;line-height:1.1;color:#1c2430">Black Forest</h3><p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">39 tunnels by rail</p></div></div>
+<p style="position:absolute;left:128px;bottom:64px;width:900px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">02 · The route</p>
+
+</section>
+<section id="komarom" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:128px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 9 · KOMÁROM, HUNGARY</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">All aboard</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">We boarded our river ship at Komárom and toasted the first of many Danube sunsets.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">Komárom (Hungary) and Komárno (Slovakia) were one town until the 1920 Treaty of Trianon drew the border down the river.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">Its fortress system is the largest modern fortress complex in Central Europe.</li></ul>
+</div>
+<img src="images/002.jpg" alt="Enoch and NPTL at sunset on the Danube" style="position:absolute;left:760px;top:128px;width:500px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/003.jpg" alt="Sunset over the Danube" style="position:absolute;left:1292px;top:128px;width:500px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:128px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">03 · Komárom</p>
+
+</section>
+<section id="gellert" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:1232px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 10 · BUDAPEST</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">Gellért Hill</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">The morning started high above the city, with Pest and the Danube spread out below.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">The Habsburgs built the Citadella fortress here in 1854, after crushing the 1848–49 revolution.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">The 14 m Liberty Statue went up in 1947; the hill rises 235 m.</li></ul>
+</div>
+<img src="images/004.jpg" alt="The Liberty Statue" style="position:absolute;left:128px;top:128px;width:500px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/005.jpg" alt="A spiral staircase on Gellért Hill" style="position:absolute;left:660px;top:128px;width:500px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:1232px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">04 · Budapest</p>
+
+</section>
+<section id="citadel" data-transition="fade" style="background:#10141b;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/006.jpg" alt="The Citadella on Gellért Hill" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;right:96px;bottom:72px;width:760px;display:flex;flex-direction:column;gap:8px;background:rgba(16,20,27,0.62);border-radius:14px;padding:22px 30px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 10 · BUDAPEST</p>
+<p style="font-family:'Playfair Display', Georgia, serif;font-size:38px;font-weight:600;line-height:1.15;color:#f6f1e8">The Citadella, the Habsburg fortress on top of Gellért Hill</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:6px;padding-left:24px;margin-top:6px"><li style="font-size:22px;line-height:1.35;color:#e8e2d6">Built in 1854, after the 1848–49 revolution, to keep watch over the city.</li></ul>
+</div>
+<p style="position:absolute;left:96px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:left">05 · Budapest</p>
+
+</section>
+<section id="gellert-view" data-transition="fade" style="background:#10141b;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/007.jpg" alt="The Danube from the Liberty Statue terrace" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;right:96px;top:72px;width:760px;display:flex;flex-direction:column;gap:8px;background:rgba(16,20,27,0.62);border-radius:14px;padding:22px 30px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 10 · BUDAPEST</p>
+<p style="font-family:'Playfair Display', Georgia, serif;font-size:38px;font-weight:600;line-height:1.15;color:#f6f1e8">Looking down the Danube: Pest on the left, Buda on the right</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:6px;padding-left:24px;margin-top:6px"><li style="font-size:22px;line-height:1.35;color:#e8e2d6">Buda, Óbuda and Pest were separate towns until they merged in 1873.</li></ul>
+</div>
+<p style="position:absolute;left:96px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:left">06 · Budapest</p>
+
+</section>
+<section id="bp-pano" data-transition="fade" style="background:#10141b;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/008.jpg" alt="Budapest and the Danube from Gellért Hill" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:96px;top:72px;width:760px;display:flex;flex-direction:column;gap:8px;background:rgba(16,20,27,0.62);border-radius:14px;padding:22px 30px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 10 · BUDAPEST</p>
+<p style="font-family:'Playfair Display', Georgia, serif;font-size:38px;font-weight:600;line-height:1.15;color:#f6f1e8">The Pearl of the Danube, from Gellért Hill</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:6px;padding-left:24px;margin-top:6px"><li style="font-size:22px;line-height:1.35;color:#e8e2d6">The Danube banks and Buda Castle Quarter are a UNESCO World Heritage Site.</li><li style="font-size:22px;line-height:1.35;color:#e8e2d6">The Parliament, finished in 1904, is Hungary’s largest building.</li></ul>
+</div>
+<p style="position:absolute;right:96px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:right">07 · Budapest</p>
+
+</section>
+<section id="parish" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:128px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 10 · BUDAPEST</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">Inner City Parish Church</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">Pest’s oldest church hides two thousand years of history under one roof.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">Founded in 1046, it stands partly on the Roman fort of Contra-Aquincum.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">A glass floor shows the Roman commander’s room, excavated in 2014–16.</li></ul>
+</div>
+<img src="images/009.jpg" alt="Twin towers of the Inner City Parish Church" style="position:absolute;left:760px;top:128px;width:619px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/010.jpg" alt="Gothic sanctuary of the Inner City Parish Church" style="position:absolute;left:1411px;top:128px;width:381px;height:396px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/011.jpg" alt="Roman ruins beneath the glass floor" style="position:absolute;left:1411px;top:556px;width:381px;height:396px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:128px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">08 · Budapest</p>
+
+</section>
+<section id="heroes" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:128px;top:648px;width:760px;display:flex;flex-direction:column;gap:14px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 10 · BUDAPEST</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:64px;font-weight:600;line-height:1.08;color:#1c2430">Heroes’ Square</h2>
+</div>
+<div style="position:absolute;left:968px;top:656px;width:824px;display:flex;flex-direction:column;gap:14px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:28px;line-height:1.4;color:#555d68">Hungary built itself a thousand-year birthday monument, and it is enormous.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:8px;padding-left:26px"><li style="font-size:24px;line-height:1.4;color:#1c2430">The Millennium Monument marks the 1896 millennium of the Magyar conquest.</li><li style="font-size:24px;line-height:1.4;color:#1c2430">A 36 m column carries the Archangel Gabriel above the seven Magyar chieftains.</li></ul>
+</div>
+<img src="images/012.jpg" alt="Millennium Monument, Heroes’ Square" style="position:absolute;left:128px;top:128px;width:816px;height:480px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/013.jpg" alt="The colonnade at Heroes’ Square" style="position:absolute;left:976px;top:128px;width:816px;height:480px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:128px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">09 · Budapest</p>
+
+</section>
+<section id="market" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:1232px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 10 · BUDAPEST</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">Great Market Hall</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">Lunch, snacks and souvenirs under a soaring iron roof.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">Opened in 1897, it is Budapest’s largest and oldest indoor market.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">Architect Samu Pecz topped it with colorful Zsolnay tiles.</li></ul>
+</div>
+<img src="images/014.jpg" alt="Inside the Great Market Hall" style="position:absolute;left:128px;top:128px;width:1032px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/015.jpg" alt="Great Market Hall entrance" style="position:absolute;left:808px;top:500px;width:320px;height:420px;object-fit:cover;object-position:50% 50%;border-radius:12px;border:10px solid #f6f1e8">
+<p style="position:absolute;left:1232px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">10 · Budapest</p>
+
+</section>
+<section id="danube-bp" data-transition="fade" style="background:#1c2430;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/016.jpg" alt="Matthias Church and Fisherman’s Bastion across the Danube" style="position:absolute;left:600px;top:0px;width:1320px;height:1080px;object-fit:cover;object-position:50% 50%">
+<div style="position:absolute;left:600px;top:0px;width:140px;height:1080px;background:linear-gradient(90deg, #1c2430 0%, rgba(28,36,48,0) 100%)"></div>
+<div style="position:absolute;left:96px;top:96px;width:460px;height:888px;display:flex;flex-direction:column;justify-content:center;gap:22px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 10 · BUDAPEST</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:68px;font-weight:600;line-height:1.08;color:#f6f1e8">Along the river</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:28px;line-height:1.45;color:#d9d3c7">The Buda bank from the water: churches, bastions and the royal palace.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:10px;padding-left:26px"><li style="font-size:24px;line-height:1.4;color:#e8e2d6">Fisherman’s Bastion (1895–1902) has seven turrets, one for each Magyar tribe.</li><li style="font-size:24px;line-height:1.4;color:#e8e2d6">Behind it rises Matthias Church, rebuilt by the same architect, Frigyes Schulek.</li></ul>
+</div>
+<p style="position:absolute;right:64px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:right">11 · Budapest</p>
+
+</section>
+<section id="castle-hill" data-transition="fade" style="background:#10141b;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/017.jpg" alt="Castle Hill and Matthias Church from the river" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;right:96px;top:72px;width:760px;display:flex;flex-direction:column;gap:8px;background:rgba(16,20,27,0.62);border-radius:14px;padding:22px 30px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 10 · BUDAPEST</p>
+<p style="font-family:'Playfair Display', Georgia, serif;font-size:38px;font-weight:600;line-height:1.15;color:#f6f1e8">Castle Hill and Matthias Church, from the water</p>
+
+</div>
+<p style="position:absolute;left:96px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:left">12 · Budapest</p>
+
+</section>
+<section id="chain-bridge" data-transition="fade" style="background:#10141b;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/018.jpg" alt="Chain Bridge and Buda Castle" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:96px;bottom:72px;width:760px;display:flex;flex-direction:column;gap:8px;background:rgba(16,20,27,0.62);border-radius:14px;padding:22px 30px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 10 · BUDAPEST</p>
+<p style="font-family:'Playfair Display', Georgia, serif;font-size:38px;font-weight:600;line-height:1.15;color:#f6f1e8">The Chain Bridge and Buda Castle</p>
+
+</div>
+<p style="position:absolute;right:96px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:right">13 · Budapest</p>
+
+</section>
+<section id="locks" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:1232px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 11 · SLOVAKIA</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">The Gabčíkovo locks</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">An early-morning wake-up call: the ship rising between towering concrete walls.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">The waterworks sit about 60 km southeast of Bratislava.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">Its two lock chambers have been in operation since 1992.</li></ul>
+</div>
+<img src="images/019.jpg" alt="Inside the Gabčíkovo lock chamber" style="position:absolute;left:128px;top:128px;width:680px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:1232px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">14 · Gabčíkovo</p>
+
+</section>
+<section id="bratislava" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:128px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 11 · BRATISLAVA, SLOVAKIA</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">Coronation city</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">For almost 300 years, Hungary’s kings were crowned here.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">Ten kings, one queen and seven consorts were crowned in St. Martin’s Cathedral (1563–1830).</li><li style="font-size:26px;line-height:1.4;color:#1c2430">A 300 kg gilded crown tops its 85 m tower.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">Michael’s Gate is the last surviving gate of the medieval walls; its 51 m tower got its onion dome and St. Michael statue in 1753–58.</li></ul>
+</div>
+<img src="images/020.jpg" alt="St. Martin’s Cathedral" style="position:absolute;left:760px;top:128px;width:500px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/021.jpg" alt="Michael’s Gate at the end of Michalská Street" style="position:absolute;left:1292px;top:128px;width:500px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:128px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">15 · Bratislava</p>
+
+</section>
+<section id="bratislava-night" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:128px;top:648px;width:760px;display:flex;flex-direction:column;gap:14px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 12 · BRATISLAVA</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:64px;font-weight:600;line-height:1.08;color:#1c2430">Bratislava after dark</h2>
+</div>
+<div style="position:absolute;left:968px;top:656px;width:824px;display:flex;flex-direction:column;gap:14px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:28px;line-height:1.4;color:#555d68">Back in Bratislava for the evening: a lit-up castle and a Danube sunset.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:8px;padding-left:26px"><li style="font-size:24px;line-height:1.4;color:#1c2430">The four-towered castle stands on a rocky hill above the river.</li><li style="font-size:24px;line-height:1.4;color:#1c2430">It lay in ruins after an 1811 fire; today’s castle is a 1960s rebuild.</li></ul>
+</div>
+<img src="images/022.jpg" alt="Bratislava Castle at night" style="position:absolute;left:128px;top:128px;width:533px;height:480px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/023.jpg" alt="Enoch and NPTL in Bratislava at night" style="position:absolute;left:693px;top:128px;width:533px;height:480px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/024.jpg" alt="Sunset by the UFO bridge" style="position:absolute;left:1258px;top:128px;width:533px;height:480px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:128px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">16 · Bratislava</p>
+
+</section>
+<section id="brat-reflect" data-transition="fade" style="background:#10141b;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/025.jpg" alt="Bratislava Castle reflected in the Danube at night" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:40px;top:72px;width:600px;display:flex;flex-direction:column;gap:8px;background:rgba(16,20,27,0.62);border-radius:14px;padding:22px 30px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 12 · BRATISLAVA</p>
+<p style="font-family:'Playfair Display', Georgia, serif;font-size:38px;font-weight:600;line-height:1.15;color:#f6f1e8">Bratislava Castle, glowing over the Danube</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:6px;padding-left:24px;margin-top:6px"><li style="font-size:22px;line-height:1.35;color:#e8e2d6">Its four corner towers rise around a palace that Maria Theresa remodeled in the 1760s.</li><li style="font-size:22px;line-height:1.35;color:#e8e2d6">Soldiers garrisoned there started a fire in 1811 that gutted it.</li><li style="font-size:22px;line-height:1.35;color:#e8e2d6">It stood in ruins for over 140 years until rebuilding in 1953–68.</li></ul>
+</div>
+<p style="position:absolute;right:96px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:right">17 · Bratislava</p>
+
+</section>
+<section id="ufo-sunset" data-transition="fade" style="background:#10141b;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/026.jpg" alt="Sunset at the UFO Bridge in Bratislava" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;right:96px;top:72px;width:760px;display:flex;flex-direction:column;gap:8px;background:rgba(16,20,27,0.62);border-radius:14px;padding:22px 30px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 12 · BRATISLAVA</p>
+<p style="font-family:'Playfair Display', Georgia, serif;font-size:38px;font-weight:600;line-height:1.15;color:#f6f1e8">Sunset over the Danube at the UFO Bridge</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:6px;padding-left:24px;margin-top:6px"><li style="font-size:22px;line-height:1.35;color:#e8e2d6">Opened in 1972, it hangs from a single 85 m pylon.</li><li style="font-size:22px;line-height:1.35;color:#e8e2d6">The “flying saucer” on top holds a restaurant and an observation deck.</li></ul>
+</div>
+<p style="position:absolute;left:96px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:left">18 · Bratislava</p>
+
+</section>
+<section id="stephansdom" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:1232px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 12 · VIENNA, AUSTRIA</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">St. Stephen’s Cathedral</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">The heart of Vienna, under the most famous roof in Austria.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">About 230,000 glazed tiles form the roof’s patterns.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">The south tower rises 136 m.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">Mozart was married here in 1782.</li></ul>
+</div>
+<img src="images/027.jpg" alt="St. Stephen’s Cathedral and its tiled roof" style="position:absolute;left:128px;top:128px;width:500px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/028.jpg" alt="Inside St. Stephen’s Cathedral" style="position:absolute;left:660px;top:128px;width:500px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:1232px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">19 · Vienna</p>
+
+</section>
+<section id="hofburg" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:128px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 12 · VIENNA</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">The imperial city</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">Empresses, emperors and a lot of bronze around the Hofburg.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">Emperor Franz Joseph unveiled the Maria Theresa Monument on 13 May 1888.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">She ruled the Habsburg lands for forty years, from 1740 to 1780.</li></ul>
+</div>
+<img src="images/029.jpg" alt="Maria Theresa Monument" style="position:absolute;left:760px;top:128px;width:500px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/030.jpg" alt="The Hofburg" style="position:absolute;left:1292px;top:128px;width:500px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:128px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">20 · Vienna</p>
+
+</section>
+<section id="graben" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:1232px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 12 · VIENNA</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">Old Vienna</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">Baroque domes, golden statues and a horse-drawn fiaker through the old town.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">The Plague Column on the Graben was vowed by Emperor Leopold I during the 1679 plague.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">The finished marble column was consecrated in 1693.</li></ul>
+</div>
+<img src="images/031.jpg" alt="St. Peter’s Church" style="position:absolute;left:128px;top:128px;width:619px;height:824px;object-fit:cover;object-position:50% 100%;border-radius:12px">
+<img src="images/032.jpg" alt="Plague Column on the Graben" style="position:absolute;left:779px;top:128px;width:381px;height:396px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/033.jpg" alt="A fiaker carriage at the Hofburg" style="position:absolute;left:779px;top:556px;width:381px;height:396px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:1232px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">21 · Vienna</p>
+
+</section>
+<section id="opera" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:128px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 12 · VIENNA</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">Opera and coffee</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">The State Opera, then a proper Viennese coffee break at Sluka.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">The opera house opened on 25 May 1869 with Mozart’s Don Giovanni.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">It was the first major building on the new Ringstrasse.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">Conditorei Sluka has served coffee and cake on Rathausplatz since 1891, once as an imperial court confectioner.</li></ul>
+</div>
+<img src="images/034.jpg" alt="Vienna State Opera" style="position:absolute;left:760px;top:128px;width:619px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/035.jpg" alt="Coffee in a Sluka cup" style="position:absolute;left:1411px;top:128px;width:381px;height:396px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/036.jpg" alt="Inside Conditorei Sluka" style="position:absolute;left:1411px;top:556px;width:381px;height:396px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:128px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">22 · Vienna</p>
+
+</section>
+<section id="gottweig" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:1232px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 13 · LOWER AUSTRIA</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">Göttweig Abbey</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">A Benedictine abbey perched high above the Wachau, with views for miles.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">Founded in 1083 by Bishop Altmann of Passau; Benedictine since 1094.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">It stands about 422 m up, on the eastern edge of the Wachau.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">Part of the UNESCO-listed Wachau cultural landscape.</li></ul>
+</div>
+<img src="images/037.jpg" alt="The view from Göttweig Abbey" style="position:absolute;left:128px;top:128px;width:1032px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/038.jpg" alt="Göttweig Abbey on its hilltop" style="position:absolute;left:808px;top:500px;width:320px;height:420px;object-fit:cover;object-position:50% 50%;border-radius:12px;border:10px solid #f6f1e8">
+<p style="position:absolute;left:1232px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">23 · Göttweig Abbey</p>
+
+</section>
+<section id="gottweig-church" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:128px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 13 · GÖTTWEIG ABBEY</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">The abbey church</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">Twin towers outside, and a quiet crypt below with the abbey’s founder.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">The twin-tower facade was built in 1750–55.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">The planned spires were never built, so the towers kept their blunt temporary roofs, and some windows and the south tower’s clocks are only painted on.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">The crypt holds St. Altmann’s silver reliquary shrine (1668) and the 15th-century Göttweig Pietà.</li></ul>
+</div>
+<img src="images/039.jpg" alt="The abbey church’s twin towers" style="position:absolute;left:760px;top:128px;width:500px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/040.jpg" alt="The Göttweig Pietà in the crypt" style="position:absolute;left:1292px;top:128px;width:500px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:128px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">24 · Göttweig Abbey</p>
+
+</section>
+<section id="gottweig-view" data-transition="fade" style="background:#10141b;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/041.jpg" alt="The Danube valley from Göttweig Abbey" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:96px;bottom:72px;width:760px;display:flex;flex-direction:column;gap:8px;background:rgba(16,20,27,0.62);border-radius:14px;padding:22px 30px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 13 · GÖTTWEIG ABBEY</p>
+<p style="font-family:'Playfair Display', Georgia, serif;font-size:38px;font-weight:600;line-height:1.15;color:#f6f1e8">Looking out over the Danube valley toward Krems</p>
+
+</div>
+<p style="position:absolute;right:96px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:right">25 · Göttweig Abbey</p>
+
+</section>
+<section id="gottweig2" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:128px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 13 · GÖTTWEIG ABBEY</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">The Imperial Staircase</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">Up the grandest stairs in Austria, under one of its finest ceilings.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">It is the largest Baroque staircase in Austria.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">Paul Troger’s 1739 ceiling fresco shows Emperor Charles VI as Apollo.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">The monks grow the highest apricot orchard in the Wachau.</li></ul>
+</div>
+<img src="images/042.jpg" alt="The Imperial Staircase" style="position:absolute;left:760px;top:128px;width:619px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/043.jpg" alt="Imperial Staircase ceiling fresco" style="position:absolute;left:1411px;top:128px;width:381px;height:396px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/044.jpg" alt="Göttweig abbey church interior" style="position:absolute;left:1411px;top:556px;width:381px;height:396px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:128px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">26 · Göttweig Abbey</p>
+
+</section>
+<section id="gottweig-hall" data-transition="fade" style="background:#10141b;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/045.jpg" alt="Imperial wing hall at Göttweig Abbey" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:96px;bottom:72px;width:760px;display:flex;flex-direction:column;gap:8px;background:rgba(16,20,27,0.62);border-radius:14px;padding:22px 30px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 13 · GÖTTWEIG ABBEY</p>
+<p style="font-family:'Playfair Display', Georgia, serif;font-size:38px;font-weight:600;line-height:1.15;color:#f6f1e8">Baroque splendor in the Imperial Wing</p>
+
+</div>
+<p style="position:absolute;right:96px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:right">27 · Göttweig Abbey</p>
+
+</section>
+<section id="into-wachau" data-transition="fade" style="background:#10141b;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/046.jpg" alt="A steel bridge over the Danube near Krems" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;right:96px;top:72px;width:760px;display:flex;flex-direction:column;gap:8px;background:rgba(16,20,27,0.62);border-radius:14px;padding:22px 30px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 13 · THE WACHAU</p>
+<p style="font-family:'Playfair Display', Georgia, serif;font-size:38px;font-weight:600;line-height:1.15;color:#f6f1e8">Sailing past Krems into the Wachau</p>
+
+</div>
+<p style="position:absolute;left:96px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:left">28 · The Wachau</p>
+
+</section>
+<section id="wachau" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:128px;top:648px;width:760px;display:flex;flex-direction:column;gap:14px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 13 · THE WACHAU</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:64px;font-weight:600;line-height:1.08;color:#1c2430">Sailing the Wachau</h2>
+</div>
+<div style="position:absolute;left:968px;top:656px;width:824px;display:flex;flex-direction:column;gap:14px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:28px;line-height:1.4;color:#555d68">The prettiest stretch of the Danube: vineyards, villages and castle ruins.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:8px;padding-left:26px"><li style="font-size:24px;line-height:1.4;color:#1c2430">Dürnstein’s blue Baroque abbey tower is the valley’s landmark.</li><li style="font-size:24px;line-height:1.4;color:#1c2430">Richard the Lionheart was held in Dürnstein’s castle in 1192–93.</li></ul>
+</div>
+<img src="images/047.jpg" alt="Dürnstein and its blue abbey tower" style="position:absolute;left:128px;top:128px;width:1664px;height:480px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:128px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">29 · The Wachau</p>
+
+</section>
+<section id="durnstein" data-transition="fade" style="background:#10141b;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/048.jpg" alt="Dürnstein from the Danube" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:96px;bottom:72px;width:760px;display:flex;flex-direction:column;gap:8px;background:rgba(16,20,27,0.62);border-radius:14px;padding:22px 30px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 13 · THE WACHAU</p>
+<p style="font-family:'Playfair Display', Georgia, serif;font-size:38px;font-weight:600;line-height:1.15;color:#f6f1e8">Dürnstein, the pearl of the Wachau</p>
+
+</div>
+<p style="position:absolute;right:96px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:right">30 · The Wachau</p>
+
+</section>
+<section id="weissenkirchen" data-transition="fade" style="background:#10141b;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/049.jpg" alt="Weißenkirchen and its vineyard terraces" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;right:96px;bottom:72px;width:760px;display:flex;flex-direction:column;gap:8px;background:rgba(16,20,27,0.62);border-radius:14px;padding:22px 30px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 13 · THE WACHAU</p>
+<p style="font-family:'Playfair Display', Georgia, serif;font-size:38px;font-weight:600;line-height:1.15;color:#f6f1e8">Weißenkirchen among the vineyard terraces</p>
+
+</div>
+<p style="position:absolute;left:96px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:left">31 · The Wachau</p>
+
+</section>
+<section id="spitz" data-transition="fade" style="background:#10141b;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/050.jpg" alt="Vineyard terraces and church at Spitz" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:96px;bottom:72px;width:760px;display:flex;flex-direction:column;gap:8px;background:rgba(16,20,27,0.62);border-radius:14px;padding:22px 30px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 13 · THE WACHAU</p>
+<p style="font-family:'Playfair Display', Georgia, serif;font-size:38px;font-weight:600;line-height:1.15;color:#f6f1e8">Vineyard terraces climbing above Spitz</p>
+
+</div>
+<p style="position:absolute;right:96px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:right">32 · The Wachau</p>
+
+</section>
+<section id="hinterhaus" data-transition="fade" style="background:#10141b;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/051.jpg" alt="Hinterhaus castle ruin above Spitz" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:96px;bottom:72px;width:760px;display:flex;flex-direction:column;gap:8px;background:rgba(16,20,27,0.62);border-radius:14px;padding:22px 30px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 13 · THE WACHAU</p>
+<p style="font-family:'Playfair Display', Georgia, serif;font-size:38px;font-weight:600;line-height:1.15;color:#f6f1e8">Hinterhaus castle ruin, high above the river</p>
+
+</div>
+<p style="position:absolute;right:96px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:right">33 · The Wachau</p>
+
+</section>
+<section id="evening" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:1232px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 13 · THE WACHAU</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">An evening on the river</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">Dressed up for dinner as we sailed past Schönbühel Castle at dusk.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">Schönbühel Castle sits on a rock high above the Danube, near Melk at the edge of the Wachau.</li></ul>
+</div>
+<img src="images/052.jpg" alt="Enoch and NPTL dressed for dinner" style="position:absolute;left:128px;top:128px;width:500px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/053.jpg" alt="Schönbühel Castle at dusk" style="position:absolute;left:660px;top:128px;width:500px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:1232px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">34 · The Wachau</p>
+
+</section>
+<section id="wachau-sunset" data-transition="fade" style="background:#10141b;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/054.jpg" alt="Sunset over the Danube in the Wachau" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:96px;bottom:72px;width:760px;display:flex;flex-direction:column;gap:8px;background:rgba(16,20,27,0.62);border-radius:14px;padding:22px 30px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 13 · THE WACHAU</p>
+<p style="font-family:'Playfair Display', Georgia, serif;font-size:38px;font-weight:600;line-height:1.15;color:#f6f1e8">Sundown on the Danube</p>
+
+</div>
+<p style="position:absolute;right:96px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:right">35 · The Wachau</p>
+
+</section>
+<section id="linz-morning" data-transition="fade" style="background:#10141b;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/055.jpg" alt="A mirror-still Danube at Linz" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:96px;bottom:72px;width:760px;display:flex;flex-direction:column;gap:8px;background:rgba(16,20,27,0.62);border-radius:14px;padding:22px 30px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 14 · LINZ</p>
+<p style="font-family:'Playfair Display', Georgia, serif;font-size:38px;font-weight:600;line-height:1.15;color:#f6f1e8">A glassy Danube morning at Linz</p>
+
+</div>
+<p style="position:absolute;right:96px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:right">36 · Linz</p>
+
+</section>
+<section id="linz" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:128px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 14 · LINZ, AUSTRIA</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">Linz</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">A still Danube morning, a hilltop basilica and the world’s oldest cake.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">The 20 m marble Trinity Column (1723) gives thanks for surviving war, fire and plague.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">Linzer torte’s oldest known recipe dates from 1653.</li></ul>
+</div>
+<img src="images/056.jpg" alt="Trinity Column on the main square" style="position:absolute;left:760px;top:128px;width:619px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/057.jpg" alt="Pöstlingberg basilica" style="position:absolute;left:1411px;top:128px;width:381px;height:396px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/058.jpg" alt="Linzer torte" style="position:absolute;left:1411px;top:556px;width:381px;height:396px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:128px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">37 · Linz</p>
+
+</section>
+<section id="passau-morning" data-transition="fade" style="background:#10141b;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/059.jpg" alt="Passau’s colorful riverfront on the Inn" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:96px;top:72px;width:760px;display:flex;flex-direction:column;gap:8px;background:rgba(16,20,27,0.62);border-radius:14px;padding:22px 30px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 15 · PASSAU</p>
+<p style="font-family:'Playfair Display', Georgia, serif;font-size:38px;font-weight:600;line-height:1.15;color:#f6f1e8">Morning light on Passau’s colorful riverfront</p>
+
+</div>
+<p style="position:absolute;right:96px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:right">38 · Passau</p>
+
+</section>
+<section id="passau" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:1232px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 15 · PASSAU, GERMANY</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">Passau</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">Where the Danube, Inn and Ilz meet: narrow lanes and an enormous organ.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">St. Stephen’s Cathedral has the world’s largest cathedral organ: 17,974 pipes.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">It is the largest Italian Baroque church north of the Alps.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">The Veste Oberhaus fortress watches over the city.</li></ul>
+</div>
+<img src="images/060.jpg" alt="Inside St. Stephen’s Cathedral, Passau" style="position:absolute;left:128px;top:128px;width:619px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/061.jpg" alt="A narrow lane in old Passau" style="position:absolute;left:779px;top:128px;width:381px;height:396px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/062.jpg" alt="Veste Oberhaus" style="position:absolute;left:779px;top:556px;width:381px;height:396px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:1232px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">39 · Passau</p>
+
+</section>
+<section id="passau-night" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:128px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 15 · PASSAU</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">Passau after dark</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">The fortress lit up on its hill, and St. Paul’s glowing above the old town.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">Veste Oberhaus was the fortress of Passau’s prince-bishops.</li></ul>
+</div>
+<img src="images/063.jpg" alt="Veste Oberhaus at night" style="position:absolute;left:760px;top:128px;width:1032px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/064.jpg" alt="St. Paul’s Church at night" style="position:absolute;left:1440px;top:500px;width:320px;height:420px;object-fit:cover;object-position:50% 50%;border-radius:12px;border:10px solid #f6f1e8">
+<p style="position:absolute;left:128px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">40 · Passau</p>
+
+</section>
+<section id="munich" data-transition="fade" style="background:#1c2430;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/065.jpg" alt="Munich’s New Town Hall on Marienplatz" style="position:absolute;left:600px;top:0px;width:1320px;height:1080px;object-fit:cover;object-position:85% 50%">
+<div style="position:absolute;left:600px;top:0px;width:140px;height:1080px;background:linear-gradient(90deg, #1c2430 0%, rgba(28,36,48,0) 100%)"></div>
+<div style="position:absolute;left:96px;top:96px;width:460px;height:888px;display:flex;flex-direction:column;justify-content:center;gap:22px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 17 · MUNICH, GERMANY</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:68px;font-weight:600;line-height:1.08;color:#f6f1e8">Marienplatz</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:28px;line-height:1.45;color:#d9d3c7">Hello, Munich! Our first stop: the city’s main square and its New Town Hall.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:10px;padding-left:26px"><li style="font-size:24px;line-height:1.4;color:#e8e2d6">The neo-Gothic New Town Hall went up in 1867–1908.</li><li style="font-size:24px;line-height:1.4;color:#e8e2d6">Its Glockenspiel has 43 bells and 32 figures that re-enact a 1568 royal wedding and the coopers’ dance.</li><li style="font-size:24px;line-height:1.4;color:#e8e2d6">The square is named for the Mariensäule, a column raised in 1638 at the end of the Swedish occupation.</li></ul>
+</div>
+<p style="position:absolute;right:64px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:right">41 · Munich</p>
+
+</section>
+<section id="hb1" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:1232px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 17 · MUNICH</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">The Hofbräuhaus</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">Our first Maß in the world’s most famous beer hall. It lived up to the hype.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">A Maß (say “mahss”) is Bavarian for one liter of beer, served in a glass mug called a Maßkrug.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">Duke Wilhelm V founded the brewery on 27 September 1589 for his court.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">King Ludwig I opened it to the public in 1828.</li></ul>
+</div>
+<img src="images/066.jpg" alt="Enoch and NPTL toasting at the Hofbräuhaus" style="position:absolute;left:128px;top:128px;width:1032px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:1232px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">42 · Hofbräuhaus</p>
+
+</section>
+<section id="hb2" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:128px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 17 · HOFBRÄUHAUS</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">Dinner and the Festsaal</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">Sausages, sauerkraut and Käsespätzle, then a look around upstairs.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">The upstairs Festsaal has a painted ceiling showing Bavarian history.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">The carved barrel head bears the brewery’s founding year: 1589.</li></ul>
+</div>
+<img src="images/067.jpg" alt="The Hofbräuhaus Festsaal" style="position:absolute;left:760px;top:128px;width:619px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/068.jpg" alt="Sausages, pretzel and spätzle" style="position:absolute;left:1411px;top:128px;width:381px;height:396px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/069.jpg" alt="Hofbräuhaus carved barrel head" style="position:absolute;left:1411px;top:556px;width:381px;height:396px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:128px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">43 · Hofbräuhaus</p>
+
+</section>
+<section id="hb3" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:1232px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 19 · HOFBRÄUHAUS</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">So good we went back</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">Two nights later we were back for another round.</p>
+
+</div>
+<img src="images/070.jpg" alt="NPTL with a Maß at the Hofbräuhaus" style="position:absolute;left:128px;top:128px;width:500px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/071.jpg" alt="Painted ceiling at the Hofbräuhaus" style="position:absolute;left:660px;top:128px;width:500px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:1232px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">44 · Hofbräuhaus</p>
+
+</section>
+<section id="augsburg-intro" data-transition="fade" style="background:#1c2430;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:32px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:28px;font-weight:600;letter-spacing:4px;color:#7fd1cc">AUG 18 · AUGSBURG, GERMANY</p>
+<h1 style="font-family:'Playfair Display', Georgia, serif;font-size:160px;font-weight:600;line-height:1.05;color:#f6f1e8">She said <i style="color:#7fd1cc">yes.</i></h1>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:36px;color:#c9ccd2">The highlight of the whole trip: Enoch and NPTL got engaged.</p>
+
+</section>
+<section id="augsburg-ring" data-transition="fade" style="background:#1c2430;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<img src="images/072.jpg" alt="The ring and its box" style="position:absolute;left:128px;top:128px;width:560px;height:560px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/073.jpg" alt="Enoch and NPTL, just engaged" style="position:absolute;left:720px;top:128px;width:540px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/074.jpg" alt="Two hands, two rings" style="position:absolute;left:1292px;top:128px;width:500px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:128px;top:728px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#7fd1cc">AUGSBURG · AUGUST 18, 2026</p>
+<h3 style="position:absolute;left:128px;top:776px;width:560px;font-family:'Playfair Display', Georgia, serif;font-size:64px;font-weight:600;line-height:1.1;color:#f6f1e8">Engaged</h3>
+<p style="position:absolute;left:128px;bottom:64px;width:600px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#9aa1ab">46 · Augsburg</p>
+
+</section>
+<section id="stanne" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:128px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 18 · AUGSBURG</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">St. Anne’s Church</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">A church at the heart of the Reformation, and of our day.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">Martin Luther stayed here in October 1518 when summoned to recant before Cardinal Cajetan.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">Its Fugger Chapel is the earliest Renaissance architecture in Germany.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">The Goldsmiths’ Chapel frescoes date from 1420.</li></ul>
+</div>
+<img src="images/075.jpg" alt="Frescoes in the Goldsmiths’ Chapel" style="position:absolute;left:760px;top:128px;width:619px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/076.jpg" alt="St. Anne’s Church interior" style="position:absolute;left:1411px;top:128px;width:381px;height:396px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/077.jpg" alt="Luther exhibit at St. Anne’s" style="position:absolute;left:1411px;top:556px;width:381px;height:396px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:128px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">47 · Augsburg</p>
+
+</section>
+<section id="stanne-nave" data-transition="fade" style="background:#10141b;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/078.jpg" alt="The bright nave of St. Anne’s Church" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:96px;top:72px;width:760px;display:flex;flex-direction:column;gap:8px;background:rgba(16,20,27,0.62);border-radius:14px;padding:22px 30px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 18 · ST. ANNE’S, AUGSBURG</p>
+<p style="font-family:'Playfair Display', Georgia, serif;font-size:38px;font-weight:600;line-height:1.15;color:#f6f1e8">Light pouring into St. Anne’s nave</p>
+
+</div>
+<p style="position:absolute;right:96px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:right">48 · Augsburg</p>
+
+</section>
+<section id="stanne2" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:1232px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 18 · ST. ANNE’S, AUGSBURG</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">Frescoes, a cloister and a selfie</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">Newly engaged, we wandered the medieval cloister and painted chapels.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">Carmelite friars built the church and priory in 1321.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">Augsburg’s first Lutheran communion was held here on Christmas Day 1525.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">Catholic and Lutheran leaders signed their 1999 Joint Declaration on Justification here.</li></ul>
+</div>
+<img src="images/079.jpg" alt="Enoch and NPTL in St. Anne’s" style="position:absolute;left:128px;top:128px;width:500px;height:396px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/080.jpg" alt="Medieval frescoes in the cloister" style="position:absolute;left:660px;top:128px;width:500px;height:396px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/081.jpg" alt="The cloister courtyard" style="position:absolute;left:128px;top:556px;width:500px;height:396px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/082.jpg" alt="The pulpit in St. Anne’s" style="position:absolute;left:660px;top:556px;width:500px;height:396px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:1232px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">49 · Augsburg</p>
+
+</section>
+<section id="augsburg-city" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:1232px;top:128px;width:560px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 18 · AUGSBURG</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:72px;font-weight:600;line-height:1.08;color:#1c2430">Celebrating in Augsburg</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:30px;line-height:1.45;color:#555d68">Lanterns, a brewery stop and a lot of smiling.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:12px;padding-left:28px"><li style="font-size:26px;line-height:1.4;color:#1c2430">Founded by the Romans in 15 BC as Augusta Vindelicorum.</li><li style="font-size:26px;line-height:1.4;color:#1c2430">The Fuggerei (1521) is the oldest social housing still in use; rent is €0.88 a year.</li></ul>
+</div>
+<img src="images/083.jpg" alt="A brewery stop in Augsburg" style="position:absolute;left:128px;top:128px;width:1032px;height:824px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/084.jpg" alt="Enoch and NPTL under the lanterns" style="position:absolute;left:808px;top:500px;width:320px;height:420px;object-fit:cover;object-position:50% 50%;border-radius:12px;border:10px solid #f6f1e8">
+<p style="position:absolute;left:1232px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">50 · Augsburg</p>
+
+</section>
+<section id="munich2" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:128px;top:648px;width:760px;display:flex;flex-direction:column;gap:14px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 19 · MUNICH</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:64px;font-weight:600;line-height:1.08;color:#1c2430">Around Munich</h2>
+</div>
+<div style="position:absolute;left:968px;top:656px;width:824px;display:flex;flex-direction:column;gap:14px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:28px;line-height:1.4;color:#555d68">A day of gates, squares and towers before one more trip to the Hofbräuhaus.</p>
+
+</div>
+<img src="images/085.jpg" alt="Isartor city gate" style="position:absolute;left:128px;top:128px;width:392px;height:480px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/086.jpg" alt="Odeonsplatz and Theatine Church" style="position:absolute;left:552px;top:128px;width:392px;height:480px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/087.jpg" alt="Old Town Hall" style="position:absolute;left:976px;top:128px;width:392px;height:480px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/088.jpg" alt="Frauenkirche towers at night" style="position:absolute;left:1400px;top:128px;width:392px;height:480px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:128px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">51 · Munich</p>
+
+</section>
+<section id="maximilianeum" data-transition="fade" style="background:#10141b;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/089.jpg" alt="The Maximilianeum in Munich" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:96px;bottom:72px;width:760px;display:flex;flex-direction:column;gap:8px;background:rgba(16,20,27,0.62);border-radius:14px;padding:22px 30px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 19 · MUNICH</p>
+<p style="font-family:'Playfair Display', Georgia, serif;font-size:38px;font-weight:600;line-height:1.15;color:#f6f1e8">The Maximilianeum, home of the Bavarian parliament</p>
+
+</div>
+<p style="position:absolute;right:96px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:right">52 · Munich</p>
+
+</section>
+<section id="blackforest" data-transition="fade" style="background:#f6f1e8;color:#1c2430;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column">
+<div style="position:absolute;left:128px;top:648px;width:760px;display:flex;flex-direction:column;gap:14px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#8a6820">AUG 20 · BLACK FOREST</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:64px;font-weight:600;line-height:1.08;color:#1c2430">The Black Forest Railway</h2>
+</div>
+<div style="position:absolute;left:968px;top:656px;width:824px;display:flex;flex-direction:column;gap:14px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:28px;line-height:1.4;color:#555d68">From Karlsruhe into the hills on one of Germany’s great mountain railways.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:8px;padding-left:26px"><li style="font-size:24px;line-height:1.4;color:#1c2430">The line runs about 150 km and passes through 39 tunnels.</li><li style="font-size:24px;line-height:1.4;color:#1c2430">It was finished in 1873; the Hornberg–St. Georgen stretch is the most spectacular.</li></ul>
+</div>
+<img src="images/090.jpg" alt="Black Forest valley from the train" style="position:absolute;left:128px;top:128px;width:533px;height:480px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/091.jpg" alt="Hornberg and its castle" style="position:absolute;left:693px;top:128px;width:533px;height:480px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<img src="images/092.jpg" alt="A Black Forest village" style="position:absolute;left:1258px;top:128px;width:533px;height:480px;object-fit:cover;object-position:50% 50%;border-radius:12px">
+<p style="position:absolute;left:128px;bottom:64px;width:560px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#555d68">53 · Black Forest</p>
+
+</section>
+<section id="hornberg" data-transition="fade" style="background:#10141b;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/093.jpg" alt="Hornberg in the Gutach valley" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:96px;bottom:72px;width:760px;display:flex;flex-direction:column;gap:8px;background:rgba(16,20,27,0.62);border-radius:14px;padding:22px 30px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 20 · BLACK FOREST</p>
+<p style="font-family:'Playfair Display', Georgia, serif;font-size:38px;font-weight:600;line-height:1.15;color:#f6f1e8">Hornberg, deep in the Gutach valley</p>
+
+</div>
+<p style="position:absolute;right:96px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:right">54 · Black Forest</p>
+
+</section>
+<section id="bf-village" data-transition="fade" style="background:#10141b;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/094.jpg" alt="A Black Forest village below wooded hills" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:96px;bottom:72px;width:760px;display:flex;flex-direction:column;gap:8px;background:rgba(16,20,27,0.62);border-radius:14px;padding:22px 30px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 20 · BLACK FOREST</p>
+<p style="font-family:'Playfair Display', Georgia, serif;font-size:38px;font-weight:600;line-height:1.15;color:#f6f1e8">Steeples and pines in the Kinzig valley</p>
+
+</div>
+<p style="position:absolute;right:96px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:right">55 · Black Forest</p>
+
+</section>
+<section id="ortenberg" data-transition="fade" style="background:#1c2430;color:#f6f1e8;font-family:Inter, Helvetica, Arial, sans-serif;padding:128px;display:flex;flex-direction:column">
+<img src="images/095.jpg" alt="Ortenberg Castle on its vineyard hill" style="position:absolute;left:600px;top:0px;width:1320px;height:1080px;object-fit:cover;object-position:45% 50%">
+<div style="position:absolute;left:600px;top:0px;width:140px;height:1080px;background:linear-gradient(90deg, #1c2430 0%, rgba(28,36,48,0) 100%)"></div>
+<div style="position:absolute;left:96px;top:96px;width:460px;height:888px;display:flex;flex-direction:column;justify-content:center;gap:22px">
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#e2c47a">AUG 20 · BLACK FOREST</p>
+<h2 style="font-family:'Playfair Display', Georgia, serif;font-size:68px;font-weight:600;line-height:1.08;color:#f6f1e8">Ortenberg Castle</h2>
+<p style="font-family:Inter, Helvetica, Arial, sans-serif;font-size:28px;line-height:1.45;color:#d9d3c7">A fairytale castle above the vineyards, glowing in the late afternoon sun.</p>
+<ul style="font-family:Inter, Helvetica, Arial, sans-serif;display:flex;flex-direction:column;gap:10px;padding-left:26px"><li style="font-size:24px;line-height:1.4;color:#e8e2d6">First recorded in 1167, guarding the entrance to the Kinzig valley.</li><li style="font-size:24px;line-height:1.4;color:#e8e2d6">Destroyed in 1678 and left in ruins for over 150 years.</li><li style="font-size:24px;line-height:1.4;color:#e8e2d6">Rebuilt in neo-Gothic style in 1838–43.</li><li style="font-size:24px;line-height:1.4;color:#e8e2d6">A youth hostel since 1942: you can actually stay the night.</li></ul>
+</div>
+<p style="position:absolute;right:64px;bottom:40px;width:400px;font-family:Inter, Helvetica, Arial, sans-serif;font-size:24px;color:#e8e2d6;text-align:right">56 · Black Forest</p>
+
+</section>
+</div>
+<div id="ui">
+  <button id="prev" title="Previous (←)">&#9664;</button>
+  <button id="next" title="Next (→)">&#9654;</button>
+  <button id="play" title="Autoplay (P)">Play</button>
+  <div id="bar"><div id="fill"></div></div>
+  <span id="count"></span>
+  <button id="fs" title="Fullscreen (F)">Fullscreen</button>
+  <button id="hb" title="Help (?)">?</button>
+</div>
+<div id="help"><div>
+  <div><kbd>→</kbd><kbd>Space</kbd> or click: next slide</div>
+  <div><kbd>←</kbd> previous slide</div>
+  <div><kbd>Home</kbd><kbd>End</kbd> first / last slide</div>
+  <div><kbd>P</kbd> autoplay (8 seconds per slide)</div>
+  <div><kbd>F</kbd> fullscreen</div>
+  <div>On a phone or tablet, swipe left or right.</div>
+</div></div>
+<script>
+(function(){
+  var S=[].slice.call(document.querySelectorAll('#stage>section')), n=S.length, i=0, timer=null;
+  var stage=document.getElementById('stage');
+  function fit(){
+    var k=Math.min(innerWidth/1920, innerHeight/1080);
+    stage.style.transform='scale('+k+') translate(-50%,-50%)';
+  }
+  function show(j){
+    j=Math.max(0,Math.min(n-1,j));
+    S[i].classList.remove('on'); i=j; S[i].classList.add('on');
+    document.getElementById('count').textContent=(i+1)+' / '+n;
+    document.getElementById('fill').style.width=((i+1)/n*100)+'%';
+    if(history.replaceState) history.replaceState(null,'','#'+(i+1));
+    // warm up the next slide's photos
+    if(S[i+1]) S[i+1].querySelectorAll('img').forEach(function(im){ if(!im.complete){ var x=new Image(); x.src=im.src; } });
+  }
+  function next(){ if(i<n-1) show(i+1); else if(timer) toggle(); }
+  function prev(){ show(i-1); }
+  function toggle(){
+    var b=document.getElementById('play');
+    if(timer){ clearInterval(timer); timer=null; b.textContent='Play'; }
+    else { timer=setInterval(next,8000); b.textContent='Pause'; }
+  }
+  function fs(){
+    if(document.fullscreenElement) document.exitFullscreen();
+    else if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+  }
+  S.forEach(function(s,k){ s.querySelectorAll('img').forEach(function(im){ im.decoding='async'; if(k>2) im.loading='lazy'; }); });
+  document.getElementById('next').onclick=function(e){e.stopPropagation();next();};
+  document.getElementById('prev').onclick=function(e){e.stopPropagation();prev();};
+  document.getElementById('play').onclick=function(e){e.stopPropagation();toggle();};
+  document.getElementById('fs').onclick=function(e){e.stopPropagation();fs();};
+  document.getElementById('hb').onclick=function(e){e.stopPropagation();document.getElementById('help').classList.toggle('on');};
+  document.getElementById('help').onclick=function(){this.classList.remove('on');};
+  document.getElementById('bar').onclick=function(e){e.stopPropagation(); var r=this.getBoundingClientRect(); show(Math.floor((e.clientX-r.left)/r.width*n));};
+  document.getElementById('ui').onclick=function(e){e.stopPropagation();};
+  stage.parentNode.addEventListener('click',function(e){ if(e.target.closest('a')) return; next(); });
+  addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();next();}
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev();}
+    else if(k==='Home') show(0); else if(k==='End') show(n-1);
+    else if(k==='f'||k==='F') fs(); else if(k==='p'||k==='P') toggle();
+    else if(k==='?') document.getElementById('help').classList.toggle('on');
+    else if(k==='Escape') document.getElementById('help').classList.remove('on');
+  });
+  var x0=null;
+  addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>50){ dx<0?next():prev(); } });
+  addEventListener('hashchange',function(){ var h=parseInt(location.hash.slice(1),10); if(h>0&&h-1!==i) show(h-1); });
+  addEventListener('resize',fit); fit();
+  var start=parseInt((location.hash||'').slice(1),10);
+  S[0].classList.add('on'); show(start>0?start-1:0);
+})();
+</script>
+</body>
+</html>
